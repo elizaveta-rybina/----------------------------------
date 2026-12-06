@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+# Данные и артефакты в Git не попадают: ими управляет DVC
+# (DVC сам добавляет свои выходы в локальные .gitignore)

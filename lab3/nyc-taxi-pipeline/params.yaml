@@ -1,0 +1,32 @@
+# Единый источник истины для всех параметров пайплайна.
+# DVC отслеживает изменения отдельных ключей и перезапускает только затронутые стадии.
+data:
+  url: https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2023-01.parquet
+  sample_n: 200000        # null — взять весь месяц
+  seed: 42
+
+clean:                    # правила очистки = выводы EDA (ЛР №1) = контракт (ЛР №2)
+  year_month: 202301
+  min_fare: 2.5
+  max_fare: 500
+  min_total: 0.01
+  max_total: 600
+  min_distance: 0.01
+  max_distance: 100
+  min_duration_min: 1
+  max_duration_min: 180
+  min_passengers: 1
+  max_passengers: 6
+  zone_min: 1
+  zone_max: 265
+  valid_vendors: [1, 2]
+  valid_ratecodes: [1, 2, 3, 4, 5, 6]
+  valid_payment_types: [1, 2, 3, 4, 5, 6]
+
+features:
+  long_threshold_min: 30  # порог «длительной» поездки (как в ЛР №1 и №2)
+
+validate:
+  min_rows: 50000
+  min_pos_rate: 0.02      # допустимый диапазон доли класса 1 (дисбаланс из EDA)
+  max_pos_rate: 0.30

@@ -1,0 +1,58 @@
+stages:
+  download:
+    cmd: python -m src.download
+    deps:
+      - src/download.py
+      - src/config.py
+      - src/io_utils.py
+    params:
+      - data.url
+      - data.sample_n
+      - data.seed
+    outs:
+      - data/raw/taxi.parquet
+
+  clean:
+    cmd: python -m src.clean
+    deps:
+      - data/raw/taxi.parquet
+      - src/clean.py
+      - src/config.py
+      - src/io_utils.py
+    params:
+      - clean
+    outs:
+      - data/interim/taxi_clean.parquet
+    metrics:
+      - metrics/clean.json:
+          cache: false
+
+  features:
+    cmd: python -m src.features
+    deps:
+      - data/interim/taxi_clean.parquet
+      - src/features.py
+      - src/config.py
+      - src/io_utils.py
+    params:
+      - features
+    outs:
+      - data/processed/dataset.parquet
+    metrics:
+      - metrics/features.json:
+          cache: false
+
+  validate:
+    cmd: python -m src.validate
+    deps:
+      - data/processed/dataset.parquet
+      - src/validate.py
+      - src/features.py
+      - src/config.py
+    params:
+      - clean
+      - features
+      - validate
+    metrics:
+      - metrics/validation.json:
+          cache: false

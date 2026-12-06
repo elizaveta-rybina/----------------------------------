@@ -1,0 +1,11 @@
+services:
+  inference-api:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      MODEL_PATH: /app/models/baseline.joblib
+      THRESHOLD_PATH: /app/metrics/train.json
+    volumes:
+      - ./models:/app/models:ro
+      - ./metrics:/app/metrics:ro

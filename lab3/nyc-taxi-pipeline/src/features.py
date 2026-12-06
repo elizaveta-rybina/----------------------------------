@@ -36,7 +36,7 @@ def build_features(df: pd.DataFrame, p: dict) -> pd.DataFrame:
     out["DOLocationID"] = df["DOLocationID"].astype("int64")
     out["trip_distance"] = df["trip_distance"].astype("float64")
     out["hour"] = pickup.dt.hour.astype("int64")
-    out["dow"] = pickup.dt.dayofweek.astype("int64")
+    out["dow"] = pickup.dt.day_of_week.astype("int64")
     out["is_weekend"] = (out["dow"] >= 5).astype("int64")
     out[TARGET] = (df["duration_min"] > p["long_threshold_min"]).astype("int64")
     return out[FEATURES + [TARGET]].reset_index(drop=True)
